@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Sistema de Gestión de Carnicería</title>
+    <link rel="icon" type="image/svg+xml" href="img/carniceria/logo.svg" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/acceso.css" />
+    <script src="js/auth.js"></script>
+    <script src="js/cargando.js"></script>
+  </head>
+
+  <body data-login>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/carniceria/logo.svg" alt="Logo de la carnicería" />
+        <span>
+          <span class="brand-name">Sistema de Gestión de Carnicería</span>
+          <span class="brand-sub">Administración y control del negocio</span>
+        </span>
+      </a>
+      <span id="fecha" class="fecha" data-largo></span>
+    </header>
+
+    <nav class="site-nav" id="menuPrincipal" aria-label="Menú principal">
+      <a href="index.html">INICIO</a>
+      <a href="marcoTeorico.html">GENERALIDADES Y MARCO TEÓRICO</a>
+      <a href="analisisEstructurado.html">ANÁLISIS Y DISEÑO ESTRUCTURADO</a>
+      <a href="analisisOO.html">ANÁLISIS Y DISEÑO ORIENTADO A OBJETOS </a>
+      <a href="videos.html">VIDEOS</a>
+      <a href="contactos.html">CONTACTOS</a>
+    </nav>
+
+    <main class="login-pagina">
+      <div class="login-tarjeta">
+        <aside class="login-lateral">
+          <img src="img/carniceria/logo.svg" alt="" />
+          <h2>Bienvenido al sistema de <span>Carnicería</span></h2>
+          <p>Ingresa con tu cuenta para gestionar productos, inventario, ventas, clientes y reportes.</p>
+          <ul>
+            <li><b>Administrador:</b> acceso completo y gestión de usuarios.</li>
+            <li><b>Usuario:</b> ventas y consulta de inventario.</li>
+            <li><b>Clientes:</b> pueden registrarse desde la pestaña «Registrar cliente».</li>
+          </ul>
+        </aside>
+
+        <section class="login-form">
+          <!-- Sesión ya iniciada -->
+          <div id="loginActiva" class="login-activa" hidden>
+            <h1>Ya iniciaste sesión</h1>
+            <p>Estás conectado como <strong id="activaNombre"></strong> (<span id="activaRol"></span>).</p>
+            <div class="acciones">
+              <a class="login-btn" id="activaIr" href="index.html#sistema">Ir al sistema</a>
+              <button class="login-btn secundario" id="activaSalir" type="button">Cerrar sesión</button>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div id="loginFormulario">
+            <div class="login-tabs" role="tablist" aria-label="Acceso">
+              <button type="button" role="tab" id="tabIngreso" class="activo" aria-selected="true">Iniciar sesión</button>
+              <button type="button" role="tab" id="tabRegistro" aria-selected="false">Registrar cliente</button>
+            </div>
+
+          <div id="panelIngreso" role="tabpanel">
+            <h1>Iniciar sesión</h1>
+            <p>Elige tu perfil e ingresa tus datos.</p>
+
+            <div id="loginMensaje" class="login-mensaje" role="alert" aria-live="polite" hidden></div>
+
+            <form id="formLogin" novalidate autocomplete="on">
+              <div class="login-roles" role="radiogroup" aria-label="Perfil de acceso">
+                <input type="radio" name="rol" id="rolAdmin" value="admin" checked />
+                <label for="rolAdmin">Administrador<small>Acceso completo</small></label>
+                <input type="radio" name="rol" id="rolUsuario" value="usuario" />
+                <label for="rolUsuario">Usuario<small>Ventas y consultas</small></label>
+              </div>
+
+              <div class="login-campo">
+                <label for="loginUsuario">Nombre de usuario</label>
+                <input id="loginUsuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+              </div>
+
+              <div class="login-campo">
+                <label for="loginClave">Contraseña</label>
+                <div class="login-clave">
+                  <input id="loginClave" type="password" autocomplete="current-password" required />
+                  <button class="login-ver" id="loginVer" type="button" aria-label="Mostrar contraseña">Mostrar</button>
+                </div>
+              </div>
+
+              <label class="login-recordar">
+                <input type="checkbox" id="loginRecordar" /> Mantener la sesión iniciada en este equipo
+              </label>
+
+              <button class="login-btn" id="loginEntrar" type="submit">Ingresar</button>
+            </form>
+
+            <div class="login-demo">
+              <strong>Cuentas de prueba (proyecto académico)</strong>
+              Administrador: <code>admin</code> / <code>admin123</code><br />
+              Usuario: <code>usuario</code> / <code>usuario123</code><br />
+              <button type="button" data-demo="admin">Usar cuenta Administrador</button>
+              <button type="button" data-demo="usuario">Usar cuenta Usuario</button>
+            </div>
+          </div>
+
+          <!-- Registro de clientes (público) -->
+          <div id="panelRegistro" role="tabpanel" hidden>
+            <h1>Registrar cliente</h1>
+            <p>Déjanos tus datos para quedar registrado como cliente de la carnicería.</p>
+            <div id="regMensaje" class="login-mensaje" role="alert" aria-live="polite" hidden></div>
+            <form id="formRegistro" novalidate autocomplete="on">
+              <div class="login-campo">
+                <label for="regNombre">Nombre completo *</label>
+                <input id="regNombre" type="text" autocomplete="name" required />
+              </div>
+              <div class="login-campo">
+                <label for="regTelefono">Teléfono *</label>
+                <input id="regTelefono" type="text" inputmode="tel" autocomplete="tel" required />
+              </div>
+              <div class="login-campo">
+                <label for="regCorreo">Correo electrónico <span class="ayuda">(opcional)</span></label>
+                <input id="regCorreo" type="text" inputmode="email" autocomplete="email" autocapitalize="none" />
+              </div>
+              <button class="login-btn" type="submit">Registrar cliente</button>
+            </form>
+          </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <strong>Sistema de Gestión de Carnicería</strong> · Proyecto académico · Los datos se guardan en este navegador.
+    </footer>
+
+    <script src="js/comun.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

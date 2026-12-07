@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión de Carnicería</title>
+    <link rel="icon" type="image/svg+xml" href="img/carniceria/logo.svg" />
+    <link rel="stylesheet" href="css/estilos.css" />
+    <link rel="stylesheet" href="css/sistema.css" />
+    <link rel="stylesheet" href="css/acceso.css" />
+    <script src="js/auth.js"></script>
+    <script src="js/cargando.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="img/carniceria/logo.svg" alt="Logo de la carnicería" />
+        <span>
+          <span class="brand-name">Sistema de Gestión de Carnicería</span>
+          <span class="brand-sub">Administración y control del negocio</span>
+        </span>
+      </a>
+      <span id="fecha" class="fecha" data-largo></span>
+    </header>
+
+    <!-- Menú principal del sitio: se mantienen las seis opciones solicitadas -->
+    <nav class="site-nav" id="menuPrincipal" aria-label="Menú principal">
+      <a class="active" href="index.html">INICIO</a>
+      <a href="marcoTeorico.html">GENERALIDADES Y MARCO TEÓRICO</a>
+      <a href="analisisEstructurado.html">ANÁLISIS Y DISEÑO ESTRUCTURADO</a>
+      <a href="analisisOO.html">ANÁLISIS Y DISEÑO ORIENTADO A OBJETOS </a>
+      <a href="videos.html">VIDEOS</a>
+      <a href="contactos.html">CONTACTOS</a>
+    </nav>
+
+    <!-- PORTADA DE BIENVENIDA -->
+    <section class="portada">
+      <div class="portada-texto">
+        <span class="portada-etiqueta">GESTIÓN INTEGRAL DEL NEGOCIO</span>
+        <h1>Sistema de Gestión de <span>Carnicería</span></h1>
+        <p>
+          Controla tus productos, el inventario, las ventas, los clientes y los proveedores desde un solo
+          lugar, con reportes claros para decidir mejor cada día.
+        </p>
+        <div class="portada-botones">
+          <a class="btn-portada" id="btnIngresar" href="login.html?next=index.html%23sistema">Ingresar al sistema</a>
+          <a class="btn-portada secundario" href="marcoTeorico.html">Ver documentación</a>
+        </div>
+        <div class="portada-modulos">
+          <span>Productos</span>
+          <span>Inventario</span>
+          <span>Ventas</span>
+          <span>Clientes</span>
+          <span>Proveedores</span>
+          <span>Reportes</span>
+        </div>
+      </div>
+      <div class="portada-imagen">
+        <svg
+          id="escenaCorte"
+          class="escena-corte"
+          viewBox="0 0 640 480"
+          role="img"
+          aria-label="Animación: un cuchillo corta distintas carnes sobre una tabla de madera"
+        >
+          <defs>
+            <linearGradient id="gMadera" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b97a40" /><stop offset="1" stop-color="#7b4a22" />
+            </linearGradient>
+            <linearGradient id="gMaderaFrente" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7b4a22" /><stop offset="1" stop-color="#4f2c12" />
+            </linearGradient>
+            <linearGradient id="gRes" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e0484c" /><stop offset=".55" stop-color="#b02430" />
+              <stop offset="1" stop-color="#7e1520" />
+            </linearGradient>
+            <linearGradient id="gPollo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f6c3a0" /><stop offset=".6" stop-color="#e59a70" />
+              <stop offset="1" stop-color="#cf7a50" />
+            </linearGradient>
+            <linearGradient id="gCerdo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f09a8a" /><stop offset="1" stop-color="#bd5a4c" />
+            </linearGradient>
+            <linearGradient id="gChorizo" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d9623f" /><stop offset=".6" stop-color="#a73a22" />
+              <stop offset="1" stop-color="#762312" />
+            </linearGradient>
+            <linearGradient id="gJamon" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e08a6e" /><stop offset="1" stop-color="#8e3a2c" />
+            </linearGradient>
+            <linearGradient id="gAcero" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbfcfd" /><stop offset=".5" stop-color="#c5ccd4" />
+              <stop offset="1" stop-color="#8a939d" />
+            </linearGradient>
+            <linearGradient id="gMango" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#5a2f14" /><stop offset=".5" stop-color="#8a5226" />
+              <stop offset="1" stop-color="#4a250f" />
+            </linearGradient>
+            <radialGradient id="gBrillo" cx=".5" cy=".5" r=".6">
+              <stop offset="0" stop-color="#e0b25a" stop-opacity=".4" />
+              <stop offset="1" stop-color="#e0b25a" stop-opacity="0" />
+            </radialGradient>
+            <filter id="sombra" x="-20%" y="-20%" width="140%" height="160%">
+              <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity=".45" />
+            </filter>
+            <!-- pinta de rosa claro la silueta: se usa para la cara del corte -->
+            <filter id="caraCorte" color-interpolation-filters="sRGB">
+              <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 .98  0 0 0 0 .82  0 0 0 0 .77  0 0 0 1 0"
+              />
+            </filter>
+            <clipPath id="clipIzq"><rect x="-400" y="-120" width="400.6" height="200" /></clipPath>
+            <clipPath id="clipDer"><rect x="-.6" y="-120" width="400.6" height="200" /></clipPath>
+            <clipPath id="bandaIzq"><rect x="-8" y="-120" width="8.6" height="200" /></clipPath>
+            <clipPath id="bandaDer"><rect x="-.6" y="-120" width="8.6" height="200" /></clipPath>
+
+            <!-- CARNES (centradas en 0,0; su base toca y = 46) -->
+            <g id="m-res">
+              <path
+                d="M-118 4 C-124 -40 -74 -60 -8 -56 C52 -60 116 -46 120 -4 C124 34 70 48 8 46 C-52 50 -114 40 -118 4Z"
+                fill="url(#gRes)" stroke="#f6e0c6" stroke-width="7" stroke-linejoin="round"
+              />
+              <g fill="none" stroke="#ff9f93" stroke-width="3" stroke-linecap="round" opacity=".55">
+                <path d="M-30 -30 q30 8 60 -2" /><path d="M10 -6 q34 10 70 -4" />
+                <path d="M-20 20 q24 -8 54 4" /><path d="M60 -34 q22 6 40 12" />
+              </g>
+              <path
+                d="M-74 -30 q-16 22 -2 50 q18 10 30 -8 q4 -30 -14 -46 q-8 -2 -14 4z"
+                fill="#f8ecd8" stroke="#e3cfae" stroke-width="2"
+              />
+              <path d="M-100 -26 q40 -22 100 -18" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".2" />
+            </g>
+
+            <g id="m-pollo">
+              <path
+                d="M-112 8 C-120 -36 -60 -58 0 -54 C70 -56 124 -30 116 8 C108 40 40 50 -10 46 C-70 48 -106 36 -112 8Z"
+                fill="url(#gPollo)" stroke="#fbdcc4" stroke-width="6" stroke-linejoin="round"
+              />
+              <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".38">
+                <path d="M-80 -16 q40 -22 90 -20" /><path d="M-90 4 q50 -16 110 -14" />
+                <path d="M-70 26 q60 -14 130 -8" /><path d="M30 -30 q36 6 60 24" />
+              </g>
+              <ellipse cx="-30" cy="-24" rx="40" ry="10" fill="#fff" opacity=".25" />
+            </g>
+
+            <g id="m-cerdo">
+              <path
+                d="M-118 -34 Q-118 -46 -104 -46 H104 Q118 -46 118 -34 V32 Q118 46 104 46 H-104 Q-118 46 -118 32Z"
+                fill="url(#gCerdo)" stroke="#f9d9cc" stroke-width="5"
+              />
+              <g fill="#fbf1de" stroke="#e1cba6" stroke-width="2">
+                <rect x="-98" y="-42" width="15" height="84" rx="7.5" />
+                <rect x="-62" y="-42" width="15" height="84" rx="7.5" />
+                <rect x="-26" y="-42" width="15" height="84" rx="7.5" />
+                <rect x="11" y="-42" width="15" height="84" rx="7.5" />
+                <rect x="47" y="-42" width="15" height="84" rx="7.5" />
+                <rect x="83" y="-42" width="15" height="84" rx="7.5" />
+              </g>
+              <path d="M-110 -36 H110" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".25" />
+            </g>
+
+            <g id="m-embutido">
+              <g>
+                <rect x="-122" y="-44" width="244" height="44" rx="22" fill="url(#gChorizo)" />
+                <path d="M-104 -34 H100" stroke="#f0a28a" stroke-width="4" stroke-linecap="round" opacity=".5" />
+                <path d="M-62 -44 V0 M62 -44 V0" stroke="#e8d3a8" stroke-width="4" />
+              </g>
+              <g>
+                <rect x="-122" y="2" width="244" height="44" rx="22" fill="url(#gChorizo)" />
+                <path d="M-104 12 H100" stroke="#f0a28a" stroke-width="4" stroke-linecap="round" opacity=".5" />
+                <path d="M-62 2 V46 M62 2 V46" stroke="#e8d3a8" stroke-width="4" />
+              </g>
+            </g>
+
+            <!-- sarta de chorizos para colgar -->
+            <g id="sarta">
+              <path d="M0 0 V26" stroke="#9aa1a9" stroke-width="3" stroke-linecap="round" fill="none" />
+              <g filter="url(#sombra)">
+                <rect x="-15" y="24" width="30" height="62" rx="15" fill="url(#gChorizo)" />
+                <rect x="-15" y="90" width="30" height="62" rx="15" fill="url(#gChorizo)" />
+                <rect x="-15" y="156" width="30" height="52" rx="15" fill="url(#gChorizo)" />
+              </g>
+              <path d="M-6 34 v36 M-6 100 v36 M-6 166 v28" stroke="#f0a28a" stroke-width="3" stroke-linecap="round" opacity=".5" />
+              <path d="M-15 88 h30 M-15 154 h30" stroke="#e8d3a8" stroke-width="3" />
+            </g>
+          </defs>
+
+          <ellipse cx="320" cy="270" rx="300" ry="215" fill="url(#gBrillo)" />
+
+          <!-- riel y ganchos con embutidos que se balancean -->
+          <rect x="30" y="24" width="580" height="10" rx="5" fill="#2a2a2e" />
+          <rect x="30" y="24" width="580" height="3" rx="2" fill="#5a5f67" />
+          <g class="cuelga" style="animation-delay: -0.4s"><use href="#sarta" x="100" y="34" /></g>
+          <g class="cuelga" style="animation-delay: -2.1s">
+            <path d="M190 34 V60" stroke="#9aa1a9" stroke-width="3" stroke-linecap="round" fill="none" />
+            <g filter="url(#sombra)">
+              <path d="M190 60 C158 74 150 140 168 180 C182 206 212 206 224 180 C240 140 226 74 190 60Z" fill="url(#gJamon)" />
+            </g>
+            <path d="M174 90 q14 40 6 80 M204 84 q12 40 4 86" stroke="#f3b8a6" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45" />
+            <path d="M164 118 H220 M168 148 H218" stroke="#e8d3a8" stroke-width="3" opacity=".8" />
+          </g>
+          <g class="cuelga" style="animation-delay: -1.3s"><use href="#sarta" x="510" y="34" /></g>
+          <g class="cuelga" style="animation-delay: -3.2s"><use href="#sarta" x="556" y="34" /></g>
+
+          <!-- tabla de cortar -->
+          <ellipse cx="320" cy="392" rx="270" ry="22" fill="#000" opacity=".28" />
+          <path d="M52 380 H588 L604 400 H36Z" fill="#d59a5c" />
+          <rect x="36" y="400" width="568" height="46" rx="6" fill="url(#gMaderaFrente)" />
+          <path d="M52 380 H588 L604 400 H36Z" fill="url(#gMadera)" />
+          <g stroke="#6b3f1c" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round">
+            <path d="M80 388 H250 M300 390 H470 M120 394 H330 M400 394 H560" />
+            <path d="M60 414 H210 M260 420 H420 M470 416 H590" />
+          </g>
+
+          <g id="escena">
+            <ellipse id="sombraCarne" cx="320" cy="380" rx="120" ry="7" fill="#000" opacity=".3" />
+            <g id="posicion" transform="translate(320 334)">
+              <g id="mitadIzq">
+                <g clip-path="url(#clipIzq)"><use class="carne" href="#m-res" /></g>
+                <g clip-path="url(#bandaIzq)"><use class="carne" href="#m-res" filter="url(#caraCorte)" /></g>
+              </g>
+              <g id="mitadDer">
+                <g clip-path="url(#clipDer)"><use class="carne" href="#m-res" /></g>
+                <g clip-path="url(#bandaDer)"><use class="carne" href="#m-res" filter="url(#caraCorte)" /></g>
+              </g>
+              <g id="particulas"></g>
+              <g id="destello" opacity="0">
+                <line x1="0" y1="-78" x2="0" y2="52" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+                <path d="M-26 46 L0 30 L26 46 L0 62Z" fill="#fff6d8" />
+              </g>
+            </g>
+
+            <!-- cuchillo (su filo está en el punto 0,0) -->
+            <g id="cuchillo" transform="translate(320 215)">
+              <g id="estela" opacity="0" stroke="#fff" stroke-width="3" stroke-linecap="round">
+                <line x1="-34" y1="-300" x2="-34" y2="-200" /><line x1="0" y1="-330" x2="0" y2="-200" />
+                <line x1="34" y1="-300" x2="34" y2="-200" />
+              </g>
+              <g filter="url(#sombra)">
+                <rect x="-13" y="-186" width="26" height="76" rx="9" fill="url(#gMango)" />
+                <rect x="-11" y="-114" width="22" height="10" fill="#8a939d" />
+                <path
+                  d="M-56 0 H56 Q62 0 62 -6 V-96 Q62 -104 54 -104 H-54 Q-62 -104 -62 -96 V-6 Q-62 0 -56 0Z"
+                  fill="url(#gAcero)" stroke="#69727c" stroke-width="2"
+                />
+              </g>
+              <rect x="-62" y="-104" width="124" height="7" rx="3" fill="#5f6770" />
+              <path d="M-56 -2 H56" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+              <circle cx="34" cy="-80" r="7" fill="#4a5058" />
+              <path d="M-48 -90 L-18 -90 L-46 -14Z" fill="#fff" opacity=".3" />
+              <g fill="#e0b25a">
+                <circle cx="0" cy="-170" r="3.4" /><circle cx="0" cy="-148" r="3.4" /><circle cx="0" cy="-126" r="3.4" />
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <div class="corte-etiqueta" aria-live="polite">
+          <span>Cortando</span>
+          <b id="corteNombre">Res</b>
+        </div>
+        <div class="corte-puntos" id="cortePuntos" role="group" aria-label="Elegir corte">
+          <button type="button" data-i="0" aria-label="Res" class="activo"></button>
+          <button type="button" data-i="1" aria-label="Pollo"></button>
+          <button type="button" data-i="2" aria-label="Cerdo"></button>
+          <button type="button" data-i="3" aria-label="Embutidos"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS DE PRODUCTOS -->
+    <section class="categorias" id="categorias">
+      <div class="titulo-seccion">
+        <h2>Nuestras categorías</h2>
+        <p>Los productos que se administran en el sistema.</p>
+      </div>
+      <div class="categorias-grid">
+        <article class="categoria">
+          <img loading="lazy" src="img/carniceria/res.svg" alt="Carne de res" />
+          <div>
+            <h3>Res</h3>
+            <p>Cortes seleccionados de carne de res.</p>
+          </div>
+        </article>
+        <article class="categoria">
+          <img loading="lazy" src="img/carniceria/pollo.svg" alt="Pollo" />
+          <div>
+            <h3>Pollo</h3>
+            <p>Pollo fresco, entero y en presas.</p>
+          </div>
+        </article>
+        <article class="categoria">
+          <img loading="lazy" src="img/carniceria/cerdo.svg" alt="Cerdo" />
+          <div>
+            <h3>Cerdo</h3>
+            <p>Costillas, chuletas y cortes de cerdo.</p>
+          </div>
+        </article>
+        <article class="categoria">
+          <img loading="lazy" src="img/carniceria/embutidos.svg" alt="Embutidos" />
+          <div>
+            <h3>Embutidos</h3>
+            <p>Chorizos, salchichas y más.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SISTEMA DE GESTIÓN -->
+    <div class="sistema" id="sistema">
+      <!-- Se muestra cuando NO hay sesión iniciada -->
+      <div class="sistema-bloqueado" id="sistemaBloqueado">
+        <div class="bloqueado-icono" aria-hidden="true">🔒</div>
+        <h2>Acceso restringido</h2>
+        <p>
+          El sistema de gestión es solo para personal autorizado. Inicia sesión como Administrador o como
+          Usuario para continuar.
+        </p>
+        <a class="btn" id="bloqueadoLogin" href="login.html?next=index.html%23sistema">Iniciar sesión</a>
+      </div>
+
+      <div class="layout" id="layoutSistema" hidden>
+        <aside class="sidebar">
+          <h3 id="tituloSidebar">Administración</h3>
+          <button class="side-btn active" data-section="dashboard">▦ Panel principal</button>
+          <button class="side-btn" data-section="productos">▣ Productos</button>
+          <button class="side-btn" data-section="inventario">▤ Inventario</button>
+          <button class="side-btn" data-section="ventas">🛒 Ventas</button>
+          <button class="side-btn" data-section="clientes">♙ Clientes</button>
+          <button class="side-btn" data-section="proveedores">♧ Proveedores</button>
+          <button class="side-btn" data-section="reportes">▥ Reportes</button>
+          <button class="side-btn" data-section="usuarios">♚ Usuarios</button>
+          <h3 class="side-sep">Mi cuenta</h3>
+          <button class="side-btn" data-section="cuenta">⚙ Mi perfil</button>
+        </aside>
+
+        <main>
+          <section id="dashboard" class="section active">
+            <div class="page-title">
+              <div>
+                <h2>Panel principal</h2>
+                <p id="bienvenida">Resumen general de la carnicería.</p>
+              </div>
+              <button class="btn" onclick="mostrarSeccion('ventas')">＋ Registrar venta</button>
+            </div>
+            <div class="cards">
+              <div class="card metric">
+                <div>
+                  <div class="label">Productos registrados</div>
+                  <div class="number" id="totalProductos">0</div>
+                </div>
+                <span class="symbol">🥩</span>
+              </div>
+              <div class="card metric">
+                <div>
+                  <div class="label">Unidades en inventario</div>
+                  <div class="number" id="totalInventario">0</div>
+                </div>
+                <span class="symbol">📦</span>
+              </div>
+              <div class="card metric">
+                <div>
+                  <div class="label" id="etiquetaVentas">Ventas realizadas</div>
+                  <div class="number" id="totalVentas">0</div>
+                </div>
+                <span class="symbol">🧾</span>
+              </div>
+              <div class="card metric">
+                <div>
+                  <div class="label">Clientes registrados</div>
+                  <div class="number" id="totalClientes">0</div>
+                </div>
+                <span class="symbol">👥</span>
+              </div>
+            </div>
+            <div class="grid-two">
+              <div class="panel">
+                <h3>Alertas de inventario</h3>
+                <div id="alertasInventario" class="muted">No hay alertas.</div>
+              </div>
+              <div class="panel">
+                <h3>Últimas ventas</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ultimasVentas"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="productos" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Productos</h2>
+                <p id="subtituloProductos">Registra y administra los productos que ofrece la carnicería.</p>
+              </div>
+            </div>
+            <div class="notice" data-sin-permiso="producto.guardar" hidden>
+              Tu perfil permite consultar los productos. Para registrar, modificar o eliminar productos solicita
+              ayuda a un administrador.
+            </div>
+            <div class="grid-two">
+              <div class="panel" data-permiso="producto.guardar">
+                <h3>Registrar producto</h3>
+                <form id="formProducto">
+                  <input type="hidden" id="productoId" />
+                  <div class="form-grid">
+                    <div class="field full">
+                      <label for="nombreProducto">Nombre del producto *</label
+                      ><input id="nombreProducto" required placeholder="Ej. Carne de res" />
+                    </div>
+                    <div class="field">
+                      <label for="categoriaProducto">Categoría *</label
+                      ><select id="categoriaProducto" required>
+                        <option value="">Seleccionar</option>
+                        <option>Res</option>
+                        <option>Pollo</option>
+                        <option>Cerdo</option>
+                        <option>Embutidos</option>
+                        <option>Otros</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="precioProducto">Precio por unidad (Bs) *</label
+                      ><input id="precioProducto" type="number" min="0.01" step="0.01" required />
+                    </div>
+                    <div class="field">
+                      <label for="stockProducto">Stock inicial *</label
+                      ><input id="stockProducto" type="number" min="0" step="0.01" required />
+                    </div>
+                    <div class="field">
+                      <label for="unidadProducto">Unidad</label
+                      ><select id="unidadProducto">
+                        <option value="kg">Kilogramo (kg)</option>
+                        <option value="unidad">Unidad</option>
+                        <option value="paquete">Paquete</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="actions">
+                    <button class="btn" type="submit" id="guardarProducto">Guardar producto</button
+                    ><button class="btn secondary" type="button" onclick="limpiarProducto()">Limpiar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel">
+                <h3>Listado de productos</h3>
+                <input
+                  class="search"
+                  id="buscarProducto"
+                  placeholder="Buscar producto..."
+                  oninput="renderProductos()"
+                />
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaProductos"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="inventario" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Inventario</h2>
+                <p>Consulta las existencias y actualiza las cantidades disponibles.</p>
+              </div>
+            </div>
+            <div class="notice" data-sin-permiso="inventario.editar" hidden>
+              Tu perfil permite consultar las existencias. Solo un administrador puede actualizar el stock.
+            </div>
+            <div class="panel">
+              <input
+                class="search"
+                id="buscarInventario"
+                placeholder="Buscar producto..."
+                oninput="renderInventario()"
+              />
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Categoría</th>
+                      <th>Stock actual</th>
+                      <th>Unidad</th>
+                      <th data-permiso="inventario.editar">Actualizar stock</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaInventario"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="ventas" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Ventas</h2>
+                <p>Registra una venta. El sistema descontará automáticamente el stock.</p>
+              </div>
+            </div>
+            <div class="notice">
+              Antes de confirmar, verifica los productos, cantidades y el total de la venta.
+            </div>
+            <div class="grid-two">
+              <div class="panel">
+                <h3>Nueva venta</h3>
+                <div class="field">
+                  <label for="clienteVenta">Cliente</label
+                  ><select id="clienteVenta">
+                    <option value="">Cliente ocasional</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <label for="productoVenta">Producto</label
+                  ><select id="productoVenta">
+                    <option value="">Seleccionar producto</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-top: 12px">
+                  <label for="cantidadVenta">Cantidad</label
+                  ><input id="cantidadVenta" type="number" min="0.01" step="0.01" value="1" />
+                </div>
+                <div class="actions">
+                  <button class="btn" type="button" id="agregarVenta">Agregar a la venta</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>Detalle de venta</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Cant.</th>
+                        <th>Subtotal</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="detalleVenta"></tbody>
+                  </table>
+                </div>
+                <div class="total-line">Total: Bs <span id="totalPagar">0.00</span></div>
+                <div class="actions">
+                  <button class="btn" id="confirmarVenta" type="button">Confirmar venta</button
+                  ><button class="btn secondary" type="button" onclick="vaciarCarrito()">Cancelar</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel" style="margin-top: 18px">
+              <h3>Historial de ventas</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>N.º</th>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Vendedor</th>
+                      <th>Detalle</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historialVentas"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="clientes" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Clientes</h2>
+                <p id="subtituloClientes">Registra los datos de los clientes de la carnicería.</p>
+              </div>
+            </div>
+            <div class="notice" data-sin-permiso="cliente.listar" hidden>
+              Aquí puedes registrar nuevos clientes. El listado de clientes solo está disponible para el
+              administrador.
+            </div>
+            <div class="grid-two">
+              <div class="panel">
+                <h3>Registrar cliente</h3>
+                <form id="formCliente">
+                  <input type="hidden" id="clienteId" />
+                  <div class="field">
+                    <label for="nombreCliente">Nombre completo *</label><input id="nombreCliente" required />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="telefonoCliente">Teléfono</label><input id="telefonoCliente" type="tel" />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="correoCliente">Correo electrónico</label
+                    ><input id="correoCliente" type="email" />
+                  </div>
+                  <div class="actions">
+                    <button class="btn" type="submit">Guardar cliente</button
+                    ><button class="btn secondary" type="button" onclick="limpiarCliente()">Limpiar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel" data-permiso="cliente.listar">
+                <h3>Listado de clientes</h3>
+                <input
+                  class="search"
+                  id="buscarCliente"
+                  placeholder="Buscar cliente..."
+                  oninput="renderClientes()"
+                />
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Correo</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaClientes"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="proveedores" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Proveedores</h2>
+                <p>Administra los datos de los proveedores.</p>
+              </div>
+            </div>
+            <div class="grid-two">
+              <div class="panel">
+                <h3>Registrar proveedor</h3>
+                <form id="formProveedor">
+                  <input type="hidden" id="proveedorId" />
+                  <div class="field">
+                    <label for="nombreProveedor">Nombre del proveedor *</label
+                    ><input id="nombreProveedor" required />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="contactoProveedor">Persona de contacto</label><input id="contactoProveedor" />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="telefonoProveedor">Teléfono</label><input id="telefonoProveedor" type="tel" />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="productoProveedor">Producto que suministra</label
+                    ><input id="productoProveedor" />
+                  </div>
+                  <div class="actions">
+                    <button class="btn" type="submit">Guardar proveedor</button
+                    ><button class="btn secondary" type="button" onclick="limpiarProveedor()">Limpiar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel">
+                <h3>Listado de proveedores</h3>
+                <input
+                  class="search"
+                  id="buscarProveedor"
+                  placeholder="Buscar proveedor..."
+                  oninput="renderProveedores()"
+                />
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Proveedor</th>
+                        <th>Contacto</th>
+                        <th>Teléfono</th>
+                        <th>Suministro</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaProveedores"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="reportes" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Reportes</h2>
+                <p>Consulta un resumen de las operaciones registradas.</p>
+              </div>
+              <button class="btn secondary" onclick="window.print()">Imprimir reporte</button>
+            </div>
+            <div class="cards">
+              <div class="card">
+                <div class="label muted">Ingresos totales</div>
+                <div class="number" id="ingresosTotales">Bs 0.00</div>
+              </div>
+              <div class="card">
+                <div class="label muted">Cantidad de ventas</div>
+                <div class="number" id="cantidadVentas">0</div>
+              </div>
+              <div class="card">
+                <div class="label muted">Productos registrados</div>
+                <div class="number" id="productosRegistrados">0</div>
+              </div>
+              <div class="card">
+                <div class="label muted">Productos con stock bajo</div>
+                <div class="number" id="alertasStock">0</div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Resumen de ventas</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Vendedor</th>
+                      <th>Productos</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaReportes"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section id="usuarios" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Usuarios</h2>
+                <p>Crea cuentas, asigna el rol (Administrador o Usuario) y activa o desactiva el acceso.</p>
+              </div>
+            </div>
+            <div class="grid-two">
+              <div class="panel">
+                <h3>Registrar usuario</h3>
+                <form id="formUsuario" autocomplete="off">
+                  <input type="hidden" id="usuarioId" />
+                  <div class="form-grid">
+                    <div class="field full">
+                      <label for="nombreUsuario">Nombre completo *</label>
+                      <input id="nombreUsuario" required placeholder="Ej. María Pérez" />
+                    </div>
+                    <div class="field full">
+                      <label for="loginNuevo">Nombre de usuario *</label>
+                      <input id="loginNuevo" required autocapitalize="none" placeholder="Ej. mperez" />
+                    </div>
+                    <div class="field full">
+                      <label for="claveNuevo">Contraseña <span class="ayuda" id="ayudaClave">(mínimo 6 caracteres)</span></label>
+                      <input id="claveNuevo" type="password" autocomplete="new-password" />
+                    </div>
+                    <div class="field">
+                      <label for="rolNuevo">Rol *</label>
+                      <select id="rolNuevo" required>
+                        <option value="usuario">Usuario</option>
+                        <option value="admin">Administrador</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="estadoNuevo">Estado</label>
+                      <select id="estadoNuevo">
+                        <option value="1">Activo</option>
+                        <option value="0">Inactivo</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="actions">
+                    <button class="btn" type="submit" id="guardarUsuario">Guardar usuario</button
+                    ><button class="btn secondary" type="button" onclick="limpiarUsuario()">Limpiar</button>
+                  </div>
+                </form>
+              </div>
+              <div class="panel">
+                <h3>Listado de usuarios</h3>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tablaUsuarios"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="cuenta" class="section">
+            <div class="page-title">
+              <div>
+                <h2>Mi perfil</h2>
+                <p>Consulta tus datos de acceso y cambia tu contraseña.</p>
+              </div>
+            </div>
+            <div class="grid-two">
+              <div class="panel">
+                <h3>Datos de la cuenta</h3>
+                <dl class="cuenta-datos">
+                  <dt>Nombre</dt>
+                  <dd id="cuentaNombre">—</dd>
+                  <dt>Usuario</dt>
+                  <dd id="cuentaUsuario">—</dd>
+                  <dt>Rol</dt>
+                  <dd id="cuentaRol">—</dd>
+                </dl>
+                <div class="actions">
+                  <button class="btn secondary" type="button" onclick="cerrarSesion()">Cerrar sesión</button>
+                </div>
+              </div>
+              <div class="panel">
+                <h3>Cambiar contraseña</h3>
+                <form id="formClave" autocomplete="off">
+                  <div class="field">
+                    <label for="claveActual">Contraseña actual *</label>
+                    <input id="claveActual" type="password" autocomplete="current-password" required />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="claveNueva">Nueva contraseña * <span class="ayuda">(mínimo 6 caracteres)</span></label>
+                    <input id="claveNueva" type="password" autocomplete="new-password" required />
+                  </div>
+                  <div class="field" style="margin-top: 12px">
+                    <label for="claveConfirmar">Confirmar nueva contraseña *</label>
+                    <input id="claveConfirmar" type="password" autocomplete="new-password" required />
+                  </div>
+                  <div class="actions">
+                    <button class="btn" type="submit">Actualizar contraseña</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <strong>Sistema de Gestión de Carnicería</strong> · Proyecto académico · Los datos se guardan en este
+      navegador.
+    </footer>
+
+    <script src="js/comun.js"></script>
+    <script src="js/sistema.js"></script>
+    <script src="js/portada.js"></script>
+  </body>
+</html>
